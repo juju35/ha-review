@@ -31,22 +31,39 @@
     "ha-ent-one": 44,
     "ha-ent-skolengo": 7,
     "ha-ev-charger-card": 32,
+    "ha-family-day-card": 33,
+    "ha-flight-board-card": 27,
+    "ha-garden-card": 38,
     "ha-github": 80,
     "ha-guest-card": 4,
+    "ha-heating-card": 44,
+    "ha-homelab-panel": 15,
     "ha-house-rules": 40,
     "ha-internet-box-card": 136,
     "ha-iptv": 125,
     "ha-light-card": 21,
+    "ha-mailbox-card": 12,
     "ha-maintenance": 24,
+    "ha-matter-card": 20,
     "ha-meal-card": 16,
+    "ha-media-card": 48,
+    "ha-media-server-card": 12,
+    "ha-mower-card": 37,
     "ha-nas-card": 113,
+    "ha-network-panel": 16,
     "ha-notify-hub": 29,
     "ha-opening-card": 15,
     "ha-parcel": 87,
+    "ha-pc-card": 16,
     "ha-plant-card": 5,
+    "ha-pool-card": 38,
     "ha-power-device-card": 30,
     "ha-presence-card": 72,
     "ha-printer-scanner-card": 116,
+    "ha-pronote-card": 35,
+    "ha-proxmox": 45,
+    "ha-public-transport": 48,
+    "ha-rain-card": 22,
     "ha-remote-card": 20,
     "ha-reverse-proxy": 87,
     "ha-room-card": 126,
@@ -57,26 +74,42 @@
     "ha-scheduler-card": 34,
     "ha-sky-card": 21,
     "ha-smart-appliance-card": 129,
+    "ha-smartlock-card": 65,
     "ha-solar-forecast-card": 15,
+    "ha-solar-roof-card": 14,
+    "ha-solar-router-card": 11,
     "ha-speedtest-card": 19,
+    "ha-sports-card": 12,
     "ha-switch-card": 84,
+    "ha-system-hub": 169,
+    "ha-tank-card": 11,
+    "ha-tempo-card": 32,
+    "ha-tide-card": 3,
+    "ha-timeline-card": 3,
     "ha-timer-card": 20,
     "ha-todo-card": 22,
     "ha-tracker-card": 21,
     "ha-train-board-card": 32,
     "ha-tv-guide-card": 5,
     "ha-ups-card": 29,
+    "ha-uptime-card": 36,
+    "ha-utility-meter-card": 37,
     "ha-uv-card": 75,
     "ha-vacuum-card": 131,
     "ha-vacuum-map": 28,
     "ha-vehicle-card": 114,
+    "ha-vehicle-consumption": 65,
+    "ha-vehicle-panel": 12,
     "ha-vivarium-card": 20,
     "ha-wall-panel": 10,
     "ha-waste-card": 33,
     "ha-water-heater-card": 30,
     "ha-water-pump-card": 21,
+    "ha-weather-card": 82,
     "ha-wero-card": 72,
     "ha-wifi-card": 71,
+    "ha-zigbee-card": 22,
+    "ha-zlinky-card": 89,
     "ha-zwave-card": 13
   },
   "no_change_needed": [
@@ -95,10 +128,6 @@
   ],
   "remaining": [],
   "open": {
-    "ha-family-day-card": {
-      "pr": 33,
-      "status": "GREEN (clean)"
-    },
     "ha-family-link": {
       "pr": 25,
       "status": "FAILED: Tests (minimum Home Assistant, 2025.2.0),Tests"
@@ -107,143 +136,14 @@
       "pr": 6,
       "status": "FAILED: Panel tests"
     },
-    "ha-flight-board-card": {
-      "pr": 27,
-      "status": "GREEN (clean)"
-    },
-    "ha-garden-card": {
-      "pr": 38,
-      "status": "GREEN (clean)"
-    },
-    "ha-heating-card": {
-      "pr": 44,
-      "status": "GREEN (clean)"
-    },
-    "ha-homelab-panel": {
-      "pr": 15,
-      "status": "GREEN (clean)"
-    },
-    "ha-mailbox-card": {
-      "pr": 12,
-      "status": "GREEN (clean)"
-    },
-    "ha-matter-card": {
-      "pr": 20,
-      "status": "GREEN (clean)"
-    },
-    "ha-media-card": {
-      "pr": 48,
-      "status": "GREEN (clean)"
-    },
-    "ha-media-server-card": {
-      "pr": 12,
-      "status": "GREEN (clean)"
-    },
-    "ha-mower-card": {
-      "pr": 37,
-      "status": "GREEN (clean)"
-    },
-    "ha-network-panel": {
-      "pr": 16,
-      "status": "GREEN (clean)"
-    },
-    "ha-pc-card": {
-      "pr": 16,
-      "status": "GREEN (clean)"
-    },
-    "ha-pool-card": {
-      "pr": 38,
-      "status": "GREEN (clean)"
-    },
-    "ha-pronote-card": {
-      "pr": 35,
-      "status": "GREEN (clean)"
-    },
-    "ha-proxmox": {
-      "pr": 45,
-      "status": "GREEN (clean)"
-    },
-    "ha-public-transport": {
-      "pr": 48,
-      "status": "GREEN (clean)"
-    },
-    "ha-rain-card": {
-      "pr": 22,
-      "status": "GREEN (clean)"
-    },
     "ha-smart-comfort": {
       "pr": 127,
       "status": "FAILED: Tests,Tests (minimum Home Assistant)"
-    },
-    "ha-smartlock-card": {
-      "pr": 65,
-      "status": "GREEN (clean)"
-    },
-    "ha-solar-roof-card": {
-      "pr": 14,
-      "status": "GREEN (clean)"
-    },
-    "ha-solar-router-card": {
-      "pr": 11,
-      "status": "GREEN (clean)"
-    },
-    "ha-sports-card": {
-      "pr": 12,
-      "status": "GREEN (clean)"
-    },
-    "ha-system-hub": {
-      "pr": 169,
-      "status": "pending (2/11) blocked"
-    },
-    "ha-tank-card": {
-      "pr": 11,
-      "status": "GREEN (clean)"
-    },
-    "ha-tempo-card": {
-      "pr": 32,
-      "status": "GREEN (clean)"
-    },
-    "ha-tide-card": {
-      "pr": 3,
-      "status": "GREEN (clean)"
-    },
-    "ha-timeline-card": {
-      "pr": 3,
-      "status": "GREEN (clean)"
-    },
-    "ha-uptime-card": {
-      "pr": 36,
-      "status": "GREEN (clean)"
-    },
-    "ha-utility-meter-card": {
-      "pr": 37,
-      "status": "GREEN (clean)"
-    },
-    "ha-vehicle-consumption": {
-      "pr": 65,
-      "status": "GREEN (clean)"
-    },
-    "ha-vehicle-panel": {
-      "pr": 12,
-      "status": "GREEN (clean)"
-    },
-    "ha-weather-card": {
-      "pr": 82,
-      "status": "GREEN (clean)"
-    },
-    "ha-zigbee-card": {
-      "pr": 22,
-      "status": "GREEN (clean)"
-    },
-    "ha-zlinky-card": {
-      "pr": 89,
-      "status": "GREEN (clean)"
     }
   },
   "notes": {
     "ha-family-link": "Tests rouges sans lien (test_apps_usage dépendant de la date)",
     "ha-smart-comfort": "Tests rouges sans lien (tests cover/soleil dépendants de l'heure)",
-    "ha-family-panel": "Panel tests déjà rouges sur main (Validate failure 30 nov.)",
-    "auto-merge": "désactivé sur une partie des dépôts : merger à la main au vert (squash titre+description)"
+    "ha-family-panel": "Panel tests déjà rouges sur main (Validate failure 30 nov.)"
   }
 }
