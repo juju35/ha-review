@@ -32,6 +32,8 @@
     "ha-ent-skolengo": 7,
     "ha-ev-charger-card": 32,
     "ha-family-day-card": 33,
+    "ha-family-link": 25,
+    "ha-family-panel": 6,
     "ha-flight-board-card": 27,
     "ha-garden-card": 38,
     "ha-github": 80,
@@ -74,6 +76,7 @@
     "ha-scheduler-card": 34,
     "ha-sky-card": 21,
     "ha-smart-appliance-card": 129,
+    "ha-smart-comfort": 127,
     "ha-smartlock-card": 65,
     "ha-solar-forecast-card": 15,
     "ha-solar-roof-card": 14,
@@ -127,23 +130,9 @@
     "ha-tapo"
   ],
   "remaining": [],
-  "open": {
-    "ha-family-link": {
-      "pr": 25,
-      "status": "FAILED: Tests (minimum Home Assistant, 2025.2.0),Tests"
-    },
-    "ha-family-panel": {
-      "pr": 6,
-      "status": "FAILED: Panel tests"
-    },
-    "ha-smart-comfort": {
-      "pr": 127,
-      "status": "FAILED: Tests,Tests (minimum Home Assistant)"
-    }
-  },
+  "open": {},
   "notes": {
-    "ha-family-link": "Tests rouges sans lien (test_apps_usage dépendant de la date)",
-    "ha-smart-comfort": "Tests rouges sans lien (tests cover/soleil dépendants de l'heure)",
-    "ha-family-panel": "Panel tests déjà rouges sur main (Validate failure 30 nov.)"
-  }
+    "tests-fixed": "Tests date/heure-dépendants corrigés avant merge : ha-family-link #26, ha-smart-comfort #128, ha-family-panel #7"
+  },
+  "status": "done"
 }
