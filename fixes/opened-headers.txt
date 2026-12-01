@@ -1,2 +1,0 @@
-ha-maintenance #22 auto
-ha-notify-hub #25 auto

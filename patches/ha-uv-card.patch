@@ -1,0 +1,42 @@
+From 838c3f00d1afb1bb1abdf476584308d8764a5886 Mon Sep 17 00:00:00 2001
+From: juju35 <575235+juju35@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 09:23:10 +0100
+Subject: [PATCH] ci: drop the versioned $schema from biome.json
+
+Dependabot bumps the Biome pre-commit hook (rev and additional_dependencies)
+but never biome.json, so a pinned $schema broke every Biome bump. The schema
+line goes, and the CI keeps checking that the hook's rev and npm package agree.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01F4sAn3GAwM9begEccbesqJ
+---
+ .github/workflows/lint.yml | 2 +-
+ biome.json                 | 1 -
+ 2 files changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
+index 84fb404..183f411 100644
+--- a/.github/workflows/lint.yml
++++ b/.github/workflows/lint.yml
+@@ -39,7 +39,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-      # Same Biome version as the pre-commit hook (and biome.json's $schema), so
++      # Same Biome version as the pre-commit hook, so
+       # a Dependabot bump of .pre-commit-config.yaml also moves this job.
+       - name: Read Biome version from .pre-commit-config.yaml
+         id: biome-version
+diff --git a/biome.json b/biome.json
+index 9e911e7..a7d9358 100644
+--- a/biome.json
++++ b/biome.json
+@@ -1,5 +1,4 @@
+ {
+-  "$schema": "https://biomejs.dev/schemas/2.6.8/schema.json",
+   "files": {
+     "includes": ["**/*.js", "**/*.mjs", "!**/dist", "!**/vendor", "!**/node_modules", "!**/*.min.js"]
+   },
+-- 
+2.43.0
+
