@@ -385,7 +385,6 @@
       "ha-family-panel",
       "ha-network-panel",
       "ha-vehicle-panel",
-      "ha-github",
       "ha-proxmox"
     ]
   }

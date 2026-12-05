@@ -70,7 +70,7 @@ Branche `test/compare-png-colours`, commit `test: compare screenshot colours, no
   (ha-energy-hub), `tobytes()` RGBA (ha-smart-comfort, ha-house-rules, ha-ent-*, ha-parcel, ha-public-transport,
   ha-saint-of-the-day), ffmpeg `rawvideo`/`framemd5` RGBA, canvas `getImageData` (PNG et GIF image par image), décodeur PNG maison (ha-wero-card).
 - Autre saveur (non corrigée, voulue) : ha-homelab-panel, ha-family-panel, ha-network-panel, ha-vehicle-panel,
-  ha-github, ha-proxmox tolèrent un écart ≤ 16 niveaux/canal sur ≤ 1e-5 des pixels (bruit Chromium) — un
+  ha-proxmox tolèrent un écart ≤ 16 niveaux/canal sur ≤ 1e-5 des pixels (bruit Chromium) — un
   changement de couleur subtil peut passer, rouge/bleu est bien détecté.
 - Sans comparateur (captures manuelles ou écriture directe) : ha-liquid-glass, ha-neutral, ha-vacuum-map, et les
   intégrations sans captures (ha-findmy, ha-hp, ha-tapo, ha-renault-picture, ha-orange-internet-on-the-move).
