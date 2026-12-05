@@ -32,9 +32,8 @@ ha-orange-internet-on-the-move, ha-hp, ha-tapo.
 ## Résultat (5 déc. 2026)
 
 Terminé : 116 dépôts mergés (PR `test: make screenshot captures reproducible`), 7 hors champ. Le bot a fait un
-rafraîchissement unique des captures sur une vingtaine de dépôts. Deux suites possibles, notées dans
-`progress.json` (`followups`) : ha-family-link (GIF filmés en temps réel) et ha-vehicle-consumption
-(pulse d'un `::after` non recopié dans les GIF).
+rafraîchissement unique des captures sur une vingtaine de dépôts. Suites faites le même soir (`followups_done`) :
+ha-family-link #31 (GIF passés en pas à pas) et ha-vehicle-consumption #71 (pulse d'un `::after` désormais animé).
 
 ## État
 

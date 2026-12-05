@@ -275,7 +275,6 @@
     "ha-ent-one": "Python Playwright scripts/screenshots.py: fix 1 already present (PAUSE_ANIMATIONS collects from document + every shadow root); launch flag added; bot screenshot commits: 0",
     "ha-ent-skolengo": "scripts/screenshots.mjs card root -> window.__animations (recursive roots); launch args; bot refresh commits: 0",
     "ha-family-day-card": "scripts/screenshots.mjs: animations collector now walks document + every shadow root with a Set (was document + card root); launch flag added; bot screenshot commits: 0",
-    "ha-family-link": "À suivre : GIF filmés en temps réel (sans pause ni pas à pas) → probablement encore instables ; à passer en pause + pas à pas.",
     "ha-family-panel": "screenshots.mjs uses Playwright animations:disabled, no pause/step code: fix 1 n/a; fix 2 added",
     "ha-github": "scripts/screenshots.mjs freeze() per-element -> roots; launch args; bot refresh commits: 1",
     "ha-heating-card": "scripts/screenshots.mjs: GIF stepping now walks document + every shadow root (was document + card root); launch flag added; bot screenshot commits: 0",
@@ -336,7 +335,6 @@
     "ha-vacuum-card": "scripts/screenshots.mjs: already had --disable-partial-raster; inlinePictures() roots extended to every nested shadow root (Set); bot refresh commits: 0",
     "ha-vacuum-map": "Python (async Playwright): INLINE collects from document + every shadow root (cards, inline pictures); flag appended to swiftshader args",
     "ha-vehicle-card": "scripts/screenshots.mjs: no animation stepping (captures use animations: disabled), fix 1 n/a; launch gets --disable-partial-raster; bot refresh commits: 1",
-    "ha-vehicle-consumption": "À suivre : animate() recopie les styles calculés puis annule les animations ; le pulse vc-pulse de .drive::after ne peut pas être recopié en inline → le GIF le montre probablement figé.",
     "ha-vehicle-panel": "no animation stepping (PNG only, animations disabled)",
     "ha-vivarium-card": "screenshots.mjs: was document + card root only, now every shadow root",
     "ha-waste-card": "document+card root only -> recursive walk; bot refreshed 0 capture(s)",
@@ -367,8 +365,8 @@
     "ha-uv-card": "gifs.mjs: card root only -> recursive walk; screenshots.mjs launch; bot refreshed 6 files",
     "ha-wall-panel": "harness.mjs launch + animations.mjs step; bot refreshed 0 captures"
   },
-  "followups": [
-    "ha-family-link : GIF en pause + pas à pas",
-    "ha-vehicle-consumption : animation des pseudo-éléments dans animate()"
-  ]
+  "followups_done": {
+    "ha-family-link": "PR #31 — GIF en pas à pas (pause + currentTime), horloge figée, capture 2x réduite par ffmpeg ; stable sur 2 relances CI",
+    "ha-vehicle-consumption": "PR #71 — animations des ::before/::after gardées en pause et calées sur currentTime au lieu d'être annulées ; stable sur relance CI"
+  }
 }
