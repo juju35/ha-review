@@ -32,7 +32,8 @@ ha-orange-internet-on-the-move, ha-hp, ha-tapo.
 ## État
 
 `progress.json` : `merged` (dépôt → n° de PR), `pr_open`, `patched` (patch prêt dans `patches/`),
-`not_applicable`, `remaining` (à faire), `notes` (particularités).
+`not_applicable`, `remaining` (à faire), `notes` (particularités). Pendant le chantier, chaque dépôt écrit
+`status/<repo>.json` ; `python3 scripts/consolidate.py` les reporte dans `progress.json`.
 
 ## Reprendre
 
