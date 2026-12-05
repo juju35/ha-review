@@ -1,1 +1,1 @@
-{"repo": "ha-smart-appliance-card", "state": "merged", "pr": 136, "fix1": false, "fix2": true, "note": "fix1 already present (animate walks every root); launch factored into one helper"}
+{"repo": "ha-smart-appliance-card", "state": "merged", "pr": 136, "fix1": false, "fix2": true, "note": "fix1 already present (animate walks every root); both launches factored into one launch helper; bot refreshed 0 captures"}

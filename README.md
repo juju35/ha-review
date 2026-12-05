@@ -29,6 +29,13 @@ sur la PR (captures désormais stables) : c'est attendu.
 Hors champ (pas de capture par navigateur) : ha-liquid-glass, ha-findmy, ha-renault-picture, ha-neutral,
 ha-orange-internet-on-the-move, ha-hp, ha-tapo.
 
+## Résultat (5 déc. 2026)
+
+Terminé : 116 dépôts mergés (PR `test: make screenshot captures reproducible`), 7 hors champ. Le bot a fait un
+rafraîchissement unique des captures sur une vingtaine de dépôts. Deux suites possibles, notées dans
+`progress.json` (`followups`) : ha-family-link (GIF filmés en temps réel) et ha-vehicle-consumption
+(pulse d'un `::after` non recopié dans les GIF).
+
 ## État
 
 `progress.json` : `merged` (dépôt → n° de PR), `pr_open`, `patched` (patch prêt dans `patches/`),

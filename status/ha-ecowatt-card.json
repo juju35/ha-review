@@ -1,1 +1,1 @@
-{"repo": "ha-ecowatt-card", "state": "merged", "pr": 23, "fix1": true, "fix2": true, "note": ""}
+{"repo": "ha-ecowatt-card", "state": "merged", "pr": 23, "fix1": true, "fix2": true, "note": "screenshots.mjs: ANIMATIONS was document+card root only, now recursive walk; bot refreshed 0 captures"}
