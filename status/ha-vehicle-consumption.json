@@ -1,8 +1,8 @@
 {
- "repo": "ha-vehicle-consumption",
- "state": "merged",
- "pr": 69,
- "fix1": true,
- "fix2": true,
- "note": "python scripts/screenshots.py: roots one level -> recursive; launch args; bot refresh commits: 0"
+  "repo": "ha-vehicle-consumption",
+  "state": "merged",
+  "pr": 69,
+  "fix1": true,
+  "fix2": true,
+  "note": "python scripts/screenshots.py: roots one level -> recursive; launch args; bot refresh commits: 0; NB: animate() copies computed styles then cancels animations — the vc-pulse animation runs on .drive::after, so its GIF frames show the un-animated pseudo (pre-existing, not changed)"
 }

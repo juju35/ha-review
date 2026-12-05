@@ -1,1 +1,1 @@
-{"repo": "ha-vacuum-card", "state": "pr_open", "pr": 134, "fix1": true, "fix2": false, "note": "scripts/screenshots.mjs: already had --disable-partial-raster; inlinePictures() roots extended to every nested shadow root (Set)"}
+{"repo": "ha-vacuum-card", "state": "merged", "pr": 134, "fix1": true, "fix2": false, "note": "scripts/screenshots.mjs: already had --disable-partial-raster; inlinePictures() roots extended to every nested shadow root (Set); bot refresh commits: 0"}

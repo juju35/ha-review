@@ -1,8 +1,9 @@
 {
  "repo": "ha-smartlock-card",
- "state": "pr_open",
+ "state": "merged",
  "pr": 70,
  "fix1": true,
  "fix2": true,
- "note": "setAnimations covered document + card shadow root only: now every shadow root; test/pixels.test.mjs assertion updated"
+ "note": "setAnimations covered document + card shadow root only: now every shadow root; test/pixels.test.mjs assertion updated",
+ "bot_commits": 0
 }

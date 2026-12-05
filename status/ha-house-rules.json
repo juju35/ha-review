@@ -1,1 +1,1 @@
-{"repo": "ha-house-rules", "state": "pr_open", "pr": 52, "fix1": false, "fix2": true, "note": "Python tooling; fix 1 already present (SEEK walks every shadow root); fix 2 on scripts/screenshots.py launch"}
+{"repo": "ha-house-rules", "state": "merged", "pr": 52, "fix1": false, "fix2": true, "note": "Python tooling; fix 1 already present (SEEK walks every shadow root); fix 2 on scripts/screenshots.py launch"}

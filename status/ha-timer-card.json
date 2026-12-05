@@ -1,8 +1,9 @@
 {
  "repo": "ha-timer-card",
- "state": "pr_open",
+ "state": "merged",
  "pr": 25,
  "fix1": true,
  "fix2": true,
- "note": "ANIMATIONS covered document + card shadow root only: now every shadow root"
+ "note": "ANIMATIONS covered document + card shadow root only: now every shadow root",
+ "bot_commits": 0
 }

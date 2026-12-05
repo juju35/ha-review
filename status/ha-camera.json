@@ -1,1 +1,1 @@
-{"repo": "ha-camera", "state": "pr_open", "pr": 119, "fix1": false, "fix2": true, "note": "fix1 already (roots walk in makeGif): fix2 only"}
+{"repo": "ha-camera", "state": "merged", "pr": 119, "fix1": false, "fix2": true, "note": "fix1 already (roots walk in makeGif): fix2 only; bot refreshed 0 capture(s)", "bot_files": []}

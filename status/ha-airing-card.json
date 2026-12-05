@@ -1,1 +1,1 @@
-{"repo": "ha-airing-card", "state": "pr_open", "pr": 12, "fix1": true, "fix2": true, "note": "animations.mjs step(): collects from each root instead of per element; fix 2 in harness.mjs launch (shared by tests)"}
+{"repo": "ha-airing-card", "state": "merged", "pr": 12, "fix1": true, "fix2": true, "note": "animations.mjs step(): collects from each root instead of per element; fix 2 in harness.mjs launch (shared by tests)"}

@@ -1,8 +1,9 @@
 {
  "repo": "ha-tempo-card",
- "state": "pr_open",
+ "state": "merged",
  "pr": 36,
  "fix1": true,
  "fix2": true,
- "note": "animations() covered card shadow root only: now document + every shadow root"
+ "note": "animations() covered card shadow root only: now document + every shadow root",
+ "bot_commits": 0
 }

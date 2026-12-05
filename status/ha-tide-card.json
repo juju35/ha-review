@@ -1,1 +1,1 @@
-{"repo": "ha-tide-card", "state": "pr_open", "pr": 6, "fix1": true, "fix2": true, "note": "animations.mjs step(): collects from each root instead of per element; fix 2 in harness.mjs launch (shared by tests)"}
+{"repo": "ha-tide-card", "state": "merged", "pr": 6, "fix1": true, "fix2": true, "note": "animations.mjs step(): collects from each root instead of per element; fix 2 in harness.mjs launch (shared by tests)"}

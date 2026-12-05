@@ -1,1 +1,1 @@
-{"repo": "ha-safety-card", "state": "merged", "pr": 36, "fix1": true, "fix2": true, "note": "harness.mjs launch + animations.mjs step; tests share launcher", "bot_commits": false}
+{"repo": "ha-safety-card", "state": "merged", "pr": 36, "fix1": true, "fix2": true, "note": "harness.mjs launch + animations.mjs step; tests share launcher", "bot_refreshed_files": 0}

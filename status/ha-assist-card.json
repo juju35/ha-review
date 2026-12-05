@@ -1,1 +1,1 @@
-{"repo": "ha-assist-card", "state": "pr_open", "pr": 24, "fix1": true, "fix2": true, "note": "document+card root only -> recursive walk"}
+{"repo": "ha-assist-card", "state": "merged", "pr": 24, "fix1": true, "fix2": true, "note": "document+card root only -> recursive walk; bot refreshed 0 capture(s)", "bot_files": []}

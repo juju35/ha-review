@@ -1,1 +1,1 @@
-{"repo": "ha-proxmox", "state": "pr_open", "pr": 48, "fix1": false, "fix2": true, "note": "seek() already collects per root (fix 1 already there)"}
+{"repo": "ha-proxmox", "state": "merged", "pr": 48, "fix1": false, "fix2": true, "note": "seek() already collects per root (fix 1 already there)", "bot_refreshed_files": 4}

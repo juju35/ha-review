@@ -1,8 +1,9 @@
 {
  "repo": "ha-presence-card",
- "state": "pr_open",
+ "state": "merged",
  "pr": 74,
  "fix1": true,
  "fix2": true,
- "note": "per-element freeze() switched to roots"
+ "note": "per-element freeze() switched to roots",
+ "bot_commits": 0
 }

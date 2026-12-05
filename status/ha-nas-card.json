@@ -1,8 +1,9 @@
 {
  "repo": "ha-nas-card",
- "state": "pr_open",
+ "state": "merged",
  "pr": 118,
  "fix1": true,
  "fix2": true,
- "note": "GIF stepping only covered document + the card's shadow root: now every shadow root recursively"
+ "note": "GIF stepping only covered document + the card's shadow root: now every shadow root recursively",
+ "bot_commits": 0
 }

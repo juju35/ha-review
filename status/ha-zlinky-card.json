@@ -1,1 +1,1 @@
-{"repo": "ha-zlinky-card", "state": "pr_open", "pr": 94, "fix1": false, "fix2": true, "note": "scripts/screenshots.mjs: animate() already walks document + every shadow root (fix 1 already fine); render/animate launches factored into launch() with --disable-partial-raster"}
+{"repo": "ha-zlinky-card", "state": "merged", "pr": 94, "fix1": false, "fix2": true, "note": "scripts/screenshots.mjs: animate() already walks document + every shadow root (fix 1 already fine); render/animate launches factored into launch() with --disable-partial-raster; bot refresh commits: 0"}

@@ -1,8 +1,9 @@
 {
  "repo": "ha-alarm-card",
- "state": "pr_open",
+ "state": "merged",
  "pr": 106,
  "fix1": false,
  "fix2": true,
- "note": "fix1 already in place (allAnimations walks root getAnimations)"
+ "note": "fix1 already in place (allAnimations walks root getAnimations)",
+ "bot_commits": 1
 }

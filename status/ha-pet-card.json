@@ -1,1 +1,1 @@
-{"repo": "ha-pet-card", "state": "pr_open", "pr": 34, "fix1": true, "fix2": true, "note": "scripts/screenshots.mjs: GIF stepping walks every shadow root; launch keeps --no-sandbox with CHROMIUM_PATH"}
+{"repo": "ha-pet-card", "state": "merged", "pr": 34, "fix1": true, "fix2": true, "note": "scripts/screenshots.mjs: GIF stepping walks every shadow root; launch keeps --no-sandbox with CHROMIUM_PATH"}

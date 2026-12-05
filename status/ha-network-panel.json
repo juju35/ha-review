@@ -1,1 +1,1 @@
-{"repo": "ha-network-panel", "state": "pr_open", "pr": 21, "fix1": false, "fix2": true, "note": "screenshots.mjs uses Playwright animations:disabled, no pause/step code: fix 1 n/a; fix 2 added"}
+{"repo": "ha-network-panel", "state": "merged", "pr": 21, "fix1": false, "fix2": true, "note": "screenshots.mjs uses Playwright animations:disabled, no pause/step code: fix 1 n/a; fix 2 added"}

@@ -1,1 +1,1 @@
-{"repo": "ha-energy-card", "state": "pr_open", "pr": 47, "fix1": true, "fix2": true, "note": "allAnimations: every shadow root; flag added to existing args"}
+{"repo": "ha-energy-card", "state": "merged", "pr": 47, "fix1": true, "fix2": true, "note": "allAnimations: every shadow root; flag added to existing args", "bot_refreshed_files": 24}

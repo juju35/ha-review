@@ -1,1 +1,1 @@
-{"repo": "ha-dns-filter-card", "state": "merged", "pr": 41, "fix1": true, "fix2": true, "note": "freeze() per element -> per root", "bot_commits": false}
+{"repo": "ha-dns-filter-card", "state": "merged", "pr": 41, "fix1": true, "fix2": true, "note": "freeze() per element -> per root", "bot_refreshed_files": 0}

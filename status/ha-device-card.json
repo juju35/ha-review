@@ -1,1 +1,1 @@
-{"repo": "ha-device-card", "state": "pr_open", "pr": 23, "fix1": true, "fix2": true, "note": "scripts/screenshots.mjs: animations() walks every shadow root"}
+{"repo": "ha-device-card", "state": "merged", "pr": 23, "fix1": true, "fix2": true, "note": "scripts/screenshots.mjs: animations() walks every shadow root"}

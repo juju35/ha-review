@@ -1,1 +1,1 @@
-{"repo": "ha-ent-one", "state": "pr_open", "pr": 48, "fix1": false, "fix2": true, "note": "Python Playwright scripts/screenshots.py: fix 1 already present (PAUSE_ANIMATIONS collects from document + every shadow root); launch flag added"}
+{"repo": "ha-ent-one", "state": "merged", "pr": 48, "fix1": false, "fix2": true, "note": "Python Playwright scripts/screenshots.py: fix 1 already present (PAUSE_ANIMATIONS collects from document + every shadow root); launch flag added; bot screenshot commits: 0"}

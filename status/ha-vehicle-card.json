@@ -1,1 +1,1 @@
-{"repo": "ha-vehicle-card", "state": "pr_open", "pr": 121, "fix1": false, "fix2": true, "note": "scripts/screenshots.mjs: no animation stepping (captures use animations: disabled), fix 1 n/a; launch gets --disable-partial-raster"}
+{"repo": "ha-vehicle-card", "state": "merged", "pr": 121, "fix1": false, "fix2": true, "note": "scripts/screenshots.mjs: no animation stepping (captures use animations: disabled), fix 1 n/a; launch gets --disable-partial-raster; bot refresh commits: 1"}

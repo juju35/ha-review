@@ -1,1 +1,1 @@
-{"repo": "ha-backup-card", "state": "pr_open", "pr": 25, "fix1": true, "fix2": true, "note": "scripts/screenshots.mjs: animations collector now walks document + every shadow root with a Set (was document + card root); launch flag added"}
+{"repo": "ha-backup-card", "state": "merged", "pr": 25, "fix1": true, "fix2": true, "note": "scripts/screenshots.mjs: animations collector now walks document + every shadow root with a Set (was document + card root); launch flag added; bot screenshot commits: 1"}

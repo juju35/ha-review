@@ -1,8 +1,9 @@
 {
  "repo": "ha-climate-air-card",
- "state": "pr_open",
+ "state": "merged",
  "pr": 137,
  "fix1": false,
  "fix2": true,
- "note": "fix1 already in place (frames.mjs seekAnimations walks document + every shadow root); launch() helper added in harness.mjs"
+ "note": "fix1 already in place (frames.mjs seekAnimations walks document + every shadow root); launch() helper added in harness.mjs",
+ "bot_commits": 0
 }

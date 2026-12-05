@@ -1,1 +1,1 @@
-{"repo": "ha-iptv", "state": "pr_open", "pr": 127, "fix1": false, "fix2": true, "note": "fix1 already present (FREEZE_ANIMATIONS walks every root)"}
+{"repo": "ha-iptv", "state": "merged", "pr": 127, "fix1": false, "fix2": true, "note": "fix1 already present (FREEZE_ANIMATIONS walks every root)"}
