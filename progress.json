@@ -368,5 +368,25 @@
   "followups_done": {
     "ha-family-link": "PR #31 — GIF en pas à pas (pause + currentTime), horloge figée, capture 2x réduite par ffmpeg ; stable sur 2 relances CI",
     "ha-vehicle-consumption": "PR #71 — animations des ::before/::after gardées en pause et calées sur currentTime au lieu d'être annulées ; stable sur relance CI"
+  },
+  "png_compare": {
+    "date": "2026-12-05",
+    "branch": "test/compare-png-colours",
+    "merged": {
+      "ha-family-link": 32
+    },
+    "blocked": {},
+    "refreshed_pngs": {
+      "ha-family-link": 20
+    },
+    "not_affected": "all 122 other non-archived ha-* repos (comparators verified on opaque red vs blue)",
+    "tolerant_by_design": [
+      "ha-homelab-panel",
+      "ha-family-panel",
+      "ha-network-panel",
+      "ha-vehicle-panel",
+      "ha-github",
+      "ha-proxmox"
+    ]
   }
 }

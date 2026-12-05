@@ -1,1 +1,1 @@
-{"repo": "ha-family-link", "state": "open", "pr": 32, "note": "save_png used getbbox() on RGBA (alpha only); fixed with same_pixels() on RGBA bytes + scripts/test_screenshots.py run in the Screenshots workflow", "refreshed": null}
+{"repo": "ha-family-link", "state": "merged", "pr": 32, "note": "save_png used getbbox() on RGBA (alpha only); fixed with same_pixels() on RGBA bytes + scripts/test_screenshots.py run in the Screenshots workflow; squash 0a13bea", "refreshed": 20}

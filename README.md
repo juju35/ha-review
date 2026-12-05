@@ -51,3 +51,26 @@ ha-family-link #31 (GIF passés en pas à pas) et ha-vehicle-consumption #71 (pu
   `.mjs` ou `.py`), lancer les checks du CLAUDE.md du dépôt, commit, push, PR, merge au vert ;
   enregistrer le patch dans `patches/` et mettre `progress.json` à jour.
 - Si main a bougé et qu'un patch ne s'applique plus, refaire le correctif à la main (il est court).
+
+## Chantier : png-compare (5 déc. 2026)
+
+**Problème.** Le contrôle « la capture a-t-elle changé ? » de `scripts/screenshots.py` (ha-family-link) faisait
+`ImageChops.difference(old.convert("RGBA"), new.convert("RGBA")).getbbox()`. Avec Pillow ≥ 11, `getbbox()` sur du
+RGBA ne regarde que le canal alpha (`alpha_only=True` par défaut) : deux PNG opaques étaient toujours « identiques »,
+un PNG n'était jamais réécrit sauf changement de taille, et des captures périmées restaient en silence.
+
+**Correctif.** `same_pixels()` compare taille + `tobytes()` en RGBA (tous les canaux, indépendant de la version de
+Pillow) ; `scripts/test_screenshots.py` (unittest, modèle ha-vehicle-consumption : rouge opaque vs bleu opaque,
+un pas sur un canal, translucide, taille, pixels identiques gardés) lancé par le workflow Screenshots.
+Branche `test/compare-png-colours`, commit `test: compare screenshot colours, not only alpha` (pas de bump).
+
+**Relevé (123 dépôts).** Vérifié en exécutant les comparateurs des dépôts sur deux images opaques rouge/bleu (PNG et GIF).
+- Touché : **ha-family-link** — PR #32 fusionnée ; le bot a rafraîchi **20 PNG** (tous périmés, vrais changements de contenu).
+- Sains : `getbbox(alpha_only=False)` (ha-carburants-france, ha-maintenance, ha-notify-hub), conversion RGB
+  (ha-energy-hub), `tobytes()` RGBA (ha-smart-comfort, ha-house-rules, ha-ent-*, ha-parcel, ha-public-transport,
+  ha-saint-of-the-day), ffmpeg `rawvideo`/`framemd5` RGBA, canvas `getImageData` (PNG et GIF image par image), décodeur PNG maison (ha-wero-card).
+- Autre saveur (non corrigée, voulue) : ha-homelab-panel, ha-family-panel, ha-network-panel, ha-vehicle-panel,
+  ha-github, ha-proxmox tolèrent un écart ≤ 16 niveaux/canal sur ≤ 1e-5 des pixels (bruit Chromium) — un
+  changement de couleur subtil peut passer, rouge/bleu est bien détecté.
+- Sans comparateur (captures manuelles ou écriture directe) : ha-liquid-glass, ha-neutral, ha-vacuum-map, et les
+  intégrations sans captures (ha-findmy, ha-hp, ha-tapo, ha-renault-picture, ha-orange-internet-on-the-move).
