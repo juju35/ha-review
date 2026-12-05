@@ -1,0 +1,146 @@
+From 37db34719fa379eb58601b0c464de70f69ba5101 Mon Sep 17 00:00:00 2001
+From: juju35 <julienstephan29@gmail.com>
+Date: Sat, 5 Dec 2026 22:30:43 +0100
+Subject: [PATCH] test: compare screenshot colours, not only alpha
+
+---
+ .github/workflows/screenshots.yml |  5 ++-
+ scripts/screenshots.py            | 15 ++++---
+ scripts/test_screenshots.py       | 65 +++++++++++++++++++++++++++++++
+ 3 files changed, 79 insertions(+), 6 deletions(-)
+ create mode 100644 scripts/test_screenshots.py
+
+diff --git a/.github/workflows/screenshots.yml b/.github/workflows/screenshots.yml
+index bf7de06..01e6a28 100644
+--- a/.github/workflows/screenshots.yml
++++ b/.github/workflows/screenshots.yml
+@@ -55,7 +55,7 @@ jobs:
+           ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref || '' }}
+       # The workspace is owned by another user than the container's root: let git work in it (commit step).
+       - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+-      # Pillow compares the decoded pixels, so an identical render never rewrites (and commits) a screenshot.
++      # Pillow compares the decoded pixels (every channel), so an identical render never rewrites (and commits) a screenshot.
+       - run: pip install playwright==1.64.1 pillow==11.3.0
+       # Download the browser binary (no apt here) separately from its system libraries, so the apt work all sits in
+       # the one time-boxed, retried step below and a hung mirror can never stall an unguarded install. The download
+@@ -87,6 +87,9 @@ jobs:
+       # The frontend files are assembled from their ES modules in src/ (build output, not committed).
+       - name: Build the frontend
+         uses: ./.github/actions/build-frontend
++      # The comparator that decides whether a capture is rewritten must see every channel, not only alpha.
++      - name: Test the screenshot comparator
++        run: python -m unittest discover -s scripts -p "test_*.py" -v
+       - name: Render screenshots
+         run: |
+           set -o pipefail
+diff --git a/scripts/screenshots.py b/scripts/screenshots.py
+index c547633..9e7b3f3 100644
+--- a/scripts/screenshots.py
++++ b/scripts/screenshots.py
+@@ -15,7 +15,7 @@ import tempfile
+ from datetime import UTC, datetime, timedelta
+ from pathlib import Path
+ 
+-from PIL import Image, ImageChops
++from PIL import Image
+ from playwright.async_api import async_playwright
+ 
+ ROOT = Path(__file__).resolve().parent.parent
+@@ -260,14 +260,19 @@ window.__card = el;
+ </script></body></html>"""
+ 
+ 
++def same_pixels(a: Image.Image, b: Image.Image) -> bool:
++    """True when both images have the same size and every channel (R, G, B and alpha) of every pixel is equal.
++
++    Not `ImageChops.difference(...).getbbox()`: on an RGBA image, getbbox() only looks at the alpha channel by
++    default (Pillow >= 11), so two opaque captures of different colours would count as the same."""
++    return a.size == b.size and a.convert("RGBA").tobytes() == b.convert("RGBA").tobytes()
++
++
+ def save_png(image: Image.Image, path: Path) -> bool:
+     """Write only when the pixels changed, so an identical render never makes a commit."""
+     if path.exists():
+         with Image.open(path) as old:
+-            if (
+-                old.size == image.size
+-                and ImageChops.difference(old.convert("RGBA"), image.convert("RGBA")).getbbox() is None
+-            ):
++            if same_pixels(old, image):
+                 return False
+     image.save(path, optimize=True)
+     return True
+diff --git a/scripts/test_screenshots.py b/scripts/test_screenshots.py
+new file mode 100644
+index 0000000..c0371d0
+--- /dev/null
++++ b/scripts/test_screenshots.py
+@@ -0,0 +1,65 @@
++"""The screenshot comparator sees every channel: `python -m unittest discover -s scripts -p "test_*.py"`.
++
++A comparison on the alpha channel alone (`ImageChops.difference(a, b).getbbox()` on RGBA, Pillow >= 11) calls two
++opaque captures of different colours identical, and a changed screenshot would never be rewritten. These tests pin
++the opposite.
++"""
++
++import importlib.util
++import sys
++import tempfile
++import types
++import unittest
++from pathlib import Path
++
++from PIL import Image
++
++# The comparator does not need a browser: let the module load where Playwright is not installed.
++try:
++    import playwright.async_api  # noqa: F401
++except ImportError:
++    stub = types.ModuleType("playwright.async_api")
++    stub.async_playwright = None
++    sys.modules.setdefault("playwright", types.ModuleType("playwright"))
++    sys.modules["playwright.async_api"] = stub
++
++spec = importlib.util.spec_from_file_location("screenshots", Path(__file__).with_name("screenshots.py"))
++shots = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(shots)
++
++
++class Comparator(unittest.TestCase):
++    def setUp(self):
++        tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(tmp.cleanup)
++        self.path = Path(tmp.name) / "shot.png"
++
++    def test_opaque_png_of_another_colour_is_rewritten(self):
++        # Same (opaque) alpha everywhere: only the RGB channels differ.
++        Image.new("RGBA", (8, 8), (255, 0, 0, 255)).save(self.path)
++        self.assertTrue(shots.save_png(Image.new("RGBA", (8, 8), (0, 0, 255, 255)), self.path))
++        with Image.open(self.path) as saved:
++            self.assertEqual(saved.convert("RGBA").getpixel((0, 0)), (0, 0, 255, 255))
++
++    def test_one_channel_one_step_is_rewritten(self):
++        Image.new("RGB", (8, 8), (128, 128, 128)).save(self.path)
++        self.assertTrue(shots.save_png(Image.new("RGB", (8, 8), (128, 128, 129)), self.path))
++
++    def test_translucent_same_alpha_other_colour_differs(self):
++        a = Image.new("RGBA", (8, 8), (0, 255, 0, 128))
++        b = Image.new("RGBA", (8, 8), (255, 0, 255, 128))
++        self.assertFalse(shots.same_pixels(a, b))
++
++    def test_identical_pixels_are_kept(self):
++        Image.new("RGBA", (8, 8), (51, 102, 204, 255)).save(self.path, compress_level=0)
++        before = self.path.read_bytes()
++        self.assertFalse(shots.save_png(Image.new("RGB", (8, 8), (51, 102, 204)), self.path))
++        self.assertEqual(self.path.read_bytes(), before)
++
++    def test_other_size_is_rewritten(self):
++        Image.new("RGB", (8, 8), (51, 102, 204)).save(self.path)
++        self.assertTrue(shots.save_png(Image.new("RGB", (8, 9), (51, 102, 204)), self.path))
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.43.0
+
