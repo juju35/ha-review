@@ -1,12 +1,6 @@
-Dependabot bumps the Biome pre-commit hook (`rev` and `additional_dependencies`) but never `biome.json`, so a pinned `$schema` broke every Biome bump (15 PRs on 1 Dec.).
+Make the screenshot captures reproducible, so the Screenshots bot stops committing captures that did not change on screen (the comparison stays exact).
 
-- Drop the `$schema` line from `biome.json`
-- Drop the matching `$schema` check from the Lint workflow / tests (the hook rev ↔ npm package check stays)
-- Where a test guarded the schema version, it now asserts that no `$schema` is pinned (as in ha-pet-card, ha-stock-card…)
-- Where Dependabot ignored Biome, it now bumps it like the other hooks
+- Collect the animations to pause and step from the document and every shadow root (`getAnimations()` on the roots), which includes the animations of `::before` / `::after` pseudo-elements: per-element `getAnimations()` leaves them out, so they kept running during the capture.
+- Launch Chromium with `--disable-partial-raster`: with partial raster, a repainted tile is only redrawn where it changed, over its previous content, so the anti-aliased edges of elements moving by a fraction of a pixel depended on the frames drawn before (CI timing).
 
-No version bump: CI/config only.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-https://claude.ai/code/session_01F4sAn3GAwM9begEccbesqJ
+No change to what the card ships: no version bump, no CHANGELOG entry. The Screenshots bot may refresh the captures once on this PR.
