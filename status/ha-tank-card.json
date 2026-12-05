@@ -1,0 +1,1 @@
+{"repo": "ha-tank-card", "state": "merged", "pr": 15, "fix1": true, "fix2": true, "note": "same layout as ha-water-pump-card: animations.mjs step() root-level collection; launch flag in harness.mjs (shared with tests); bot screenshot commits: 0"}

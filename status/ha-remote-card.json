@@ -1,0 +1,1 @@
+{"repo": "ha-remote-card", "state": "merged", "pr": 22, "fix1": true, "fix2": true, "note": "scripts/screenshots.mjs: animations() walks every shadow root"}

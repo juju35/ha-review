@@ -1,0 +1,1 @@
+{"repo": "ha-ent-educartable", "state": "merged", "pr": 27, "fix1": false, "fix2": true, "note": "Python; PAUSE_ANIMATIONS already walks every root (fix 1 already there)", "bot_commits": false}

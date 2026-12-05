@@ -1,0 +1,8 @@
+{
+ "repo": "ha-pool-card",
+ "state": "pr_open",
+ "pr": 42,
+ "fix1": true,
+ "fix2": true,
+ "note": "GIF stepping covered document + card shadow root only: now every shadow root"
+}

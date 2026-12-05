@@ -1,0 +1,8 @@
+{
+ "repo": "ha-saint-of-the-day",
+ "state": "merged",
+ "pr": 31,
+ "fix1": true,
+ "fix2": true,
+ "note": "python scripts/screenshots.py SEEK card root -> recursive roots; launch args; bot refresh commits: 0"
+}

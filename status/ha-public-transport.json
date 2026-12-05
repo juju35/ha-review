@@ -1,0 +1,8 @@
+{
+ "repo": "ha-public-transport",
+ "state": "pr_open",
+ "pr": 50,
+ "fix1": false,
+ "fix2": true,
+ "note": "Python tooling; fix1 already in place (PAUSE_ANIMATIONS walks root getAnimations)"
+}

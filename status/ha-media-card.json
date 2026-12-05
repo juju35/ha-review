@@ -1,0 +1,1 @@
+{"repo": "ha-media-card", "state": "merged", "pr": 51, "fix1": true, "fix2": true, "note": "scripts/screenshots.mjs: allAnimations page function walks document + every shadow root (was document + card root); launch flag added; bot screenshot commits: 0"}

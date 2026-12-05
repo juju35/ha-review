@@ -1,0 +1,8 @@
+{
+ "repo": "ha-sports-card",
+ "state": "merged",
+ "pr": 16,
+ "fix1": true,
+ "fix2": true,
+ "note": "animations.mjs step() per-element -> roots; harness.mjs launch(); bot refresh commits: 0"
+}

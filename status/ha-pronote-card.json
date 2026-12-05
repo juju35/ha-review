@@ -1,0 +1,8 @@
+{
+ "repo": "ha-pronote-card",
+ "state": "merged",
+ "pr": 39,
+ "fix1": true,
+ "fix2": true,
+ "note": "scripts/screenshots.mjs card root -> window.__animations (recursive roots); launch args; bot refresh commits: 0"
+}

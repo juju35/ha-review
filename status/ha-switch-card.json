@@ -1,0 +1,1 @@
+{"repo": "ha-switch-card", "state": "merged", "pr": 89, "fix1": true, "fix2": true, "note": "scripts/screenshots.mjs: GIF stepping walks document + every shadow root (was document + card root); render/recordGifs launches share one launch() helper with the flag; bot screenshot commits: 0"}

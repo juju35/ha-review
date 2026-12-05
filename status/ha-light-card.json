@@ -1,0 +1,1 @@
+{"repo": "ha-light-card", "state": "merged", "pr": 26, "fix1": true, "fix2": true, "note": "scripts/screenshots/animations.mjs step(): per-element getAnimations replaced by per-root (document + every shadow root, Set; SVG clocks kept); harness.mjs launch() gets --disable-partial-raster (shared by tests); bot refresh commits: 0"}

@@ -1,0 +1,44 @@
+diff --git a/scripts/screenshots/animations.mjs b/scripts/screenshots/animations.mjs
+index bb0adda..540f9ba 100644
+--- a/scripts/screenshots/animations.mjs
++++ b/scripts/screenshots/animations.mjs
+@@ -36,17 +36,17 @@ const encode = (dir, out) => {
+   console.log(`${out}${same ? " (unchanged)" : ""}`);
+ };
+ 
+-// Steps every CSS animation (shadow roots included) to `frac` of its own cycle.
++// Steps every CSS animation (shadow roots included) to `frac` of its own cycle. Collected from the document and every
++// shadow root: a root's getAnimations() includes the animations of ::before / ::after, which Element.getAnimations()
++// leaves out (they kept running during the capture).
+ const step = (page, frac) =>
+   page.evaluate((f) => {
+-    const walk = (node, out) => {
+-      for (const el of node.querySelectorAll("*")) {
+-        out.push(...el.getAnimations());
+-        if (el.shadowRoot) walk(el.shadowRoot, out);
+-      }
++    const walk = (root, out) => {
++      for (const a of root.getAnimations()) out.add(a);
++      for (const el of root.querySelectorAll("*")) if (el.shadowRoot) walk(el.shadowRoot, out);
+       return out;
+     };
+-    for (const a of walk(document, [])) {
++    for (const a of walk(document, new Set())) {
+       a.pause();
+       const d = a.effect.getComputedTiming().duration;
+       if (Number.isFinite(d) && d > 0) a.currentTime = (3 + f) * d;
+diff --git a/scripts/screenshots/harness.mjs b/scripts/screenshots/harness.mjs
+index 4301b7e..3685366 100644
+--- a/scripts/screenshots/harness.mjs
++++ b/scripts/screenshots/harness.mjs
+@@ -43,7 +43,9 @@ const pageHtml = (theme, w, h) => `<!doctype html><html><head><meta charset="utf
+   #root { width: ${w}px; height: ${h}px; }
+ </style></head><body><div id="root"></div></body></html>`;
+ 
+-export const launch = () => chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
++// --disable-partial-raster: whole tiles are repainted, so anti-aliased edges never depend on the frames drawn before.
++export const launch = () =>
++  chromium.launch({ args: ["--disable-partial-raster"], ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
+ 
+ // A light shot and its dark twin.
+ export const pair = (file, extra = {}) => [

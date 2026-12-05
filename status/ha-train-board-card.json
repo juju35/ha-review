@@ -1,0 +1,8 @@
+{
+ "repo": "ha-train-board-card",
+ "state": "pr_open",
+ "pr": 36,
+ "fix1": true,
+ "fix2": true,
+ "note": "per-element step() in animations.mjs switched to roots; launch() in harness.mjs"
+}

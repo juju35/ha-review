@@ -1,0 +1,8 @@
+{
+ "repo": "ha-family-link",
+ "state": "pr_open",
+ "pr": 30,
+ "fix1": false,
+ "fix2": true,
+ "note": "Python tooling; GIFs recorded in real time (no pause/step), so fix1 not applicable; fix2 only"
+}

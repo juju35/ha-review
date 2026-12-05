@@ -1,0 +1,8 @@
+{
+ "repo": "ha-energy-ranking-card",
+ "state": "merged",
+ "pr": 14,
+ "fix1": true,
+ "fix2": false,
+ "note": "fix 2 already present; fix 1 in scripts/screenshots/animations.mjs step(); bot refresh commits: 0"
+}

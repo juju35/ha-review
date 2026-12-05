@@ -1,0 +1,1 @@
+{"repo": "ha-family-day-card", "state": "merged", "pr": 37, "fix1": true, "fix2": true, "note": "scripts/screenshots.mjs: animations collector now walks document + every shadow root with a Set (was document + card root); launch flag added; bot screenshot commits: 0"}

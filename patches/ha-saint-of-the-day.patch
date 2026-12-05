@@ -1,0 +1,37 @@
+diff --git a/scripts/screenshots.py b/scripts/screenshots.py
+index 548fae6..fbd938f 100644
+--- a/scripts/screenshots.py
++++ b/scripts/screenshots.py
+@@ -177,10 +177,17 @@ GIFS = [
+     },
+ ]
+ 
+-# Pauses every animation of the card at `t` ms: the frames do not depend on how fast the browser runs.
++# Pauses every animation of the page at `t` ms: the frames do not depend on how fast the browser runs. They are
++# collected from the document and every shadow root (the card's and the nested ones): a root's getAnimations()
++# includes the animations of ::before / ::after, which Element.getAnimations() leaves out.
+ SEEK = """t => {
+-  const card = document.querySelector('#root > *');
+-  for (const a of card.shadowRoot.getAnimations()) { a.pause(); a.currentTime = t; }
++  const all = new Set();
++  const walk = (root) => {
++    for (const a of root.getAnimations()) all.add(a);
++    for (const el of root.querySelectorAll('*')) if (el.shadowRoot) walk(el.shadowRoot);
++  };
++  walk(document);
++  for (const a of all) { a.pause(); a.currentTime = t; }
+ }"""
+ 
+ 
+@@ -282,7 +289,10 @@ def main():
+ 
+     with sync_playwright() as p:
+         chromium = os.environ.get("CHROMIUM_PATH")
+-        browser = p.chromium.launch(executable_path=chromium) if chromium else p.chromium.launch()
++        # --disable-partial-raster: a repaint redraws whole tiles, so anti-aliased edges no longer depend on the
++        # frames drawn before (with partial raster, only the changed area of a tile is redrawn over its old content).
++        args = ["--disable-partial-raster"]
++        browser = p.chromium.launch(executable_path=chromium, args=args) if chromium else p.chromium.launch(args=args)
+         context = browser.new_context(
+             device_scale_factor=2, viewport={"width": 1000, "height": 2400}, timezone_id="Europe/Paris"
+         )

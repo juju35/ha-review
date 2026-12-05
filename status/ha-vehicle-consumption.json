@@ -1,0 +1,8 @@
+{
+ "repo": "ha-vehicle-consumption",
+ "state": "merged",
+ "pr": 69,
+ "fix1": true,
+ "fix2": true,
+ "note": "python scripts/screenshots.py: roots one level -> recursive; launch args; bot refresh commits: 0"
+}

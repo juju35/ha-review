@@ -1,0 +1,1 @@
+{"repo": "ha-bluetooth-card", "state": "merged", "pr": 11, "fix1": true, "fix2": true, "note": "scripts/screenshots/harness.mjs: freeze() per-element -> per-root getAnimations (Set), launch() gets --disable-partial-raster; bot refresh commits: 0"}

@@ -1,0 +1,1 @@
+{"repo": "ha-water-pump-card", "state": "merged", "pr": 24, "fix1": true, "fix2": true, "note": "scripts/screenshots/animations.mjs step(): per-element getAnimations replaced by root-level (document + every shadow root), SVG clocks kept; launch flag in harness.mjs (shared with tests); bot screenshot commits: 0"}

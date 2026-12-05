@@ -1,0 +1,1 @@
+{"repo": "ha-internet-box-card", "state": "merged", "pr": 141, "fix1": false, "fix2": true, "note": "scripts/capture.mjs freezeAnimations already collects from document + every shadow root (fix 1 already fine); added --disable-partial-raster to scripts/screenshots.mjs; bot refresh commits: 0"}

@@ -1,0 +1,1 @@
+{"repo": "ha-smart-comfort", "state": "merged", "pr": 138, "fix1": false, "fix2": true, "note": "Python Playwright; fix 1 already present (SEEK collects from document + every shadow root); bot screenshot commits: 0"}

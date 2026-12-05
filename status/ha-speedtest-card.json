@@ -1,0 +1,8 @@
+{
+ "repo": "ha-speedtest-card",
+ "state": "merged",
+ "pr": 24,
+ "fix1": true,
+ "fix2": true,
+ "note": "scripts/screenshots.mjs ANIMATIONS document+card -> recursive roots; launch args; bot refresh commits: 0"
+}

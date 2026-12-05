@@ -1,0 +1,1 @@
+{"repo": "ha-vivarium-card", "state": "pr_open", "pr": 23, "fix1": true, "fix2": true, "note": "screenshots.mjs: was document + card root only, now every shadow root"}

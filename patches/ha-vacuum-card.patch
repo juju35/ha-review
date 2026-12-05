@@ -1,0 +1,18 @@
+diff --git a/scripts/screenshots.mjs b/scripts/screenshots.mjs
+index 785380c..04e2739 100644
+--- a/scripts/screenshots.mjs
++++ b/scripts/screenshots.mjs
+@@ -149,7 +149,12 @@ function inlinePictures() {
+     window.pictureRoots.push(host.shadowRoot);
+   }
+   window.pictureRoots = window.pictureRoots.filter((r) => r.host.isConnected);
+-  return [document, card, ...window.pictureRoots].flatMap((r) => r.getAnimations());
++  // Every shadow root of the page, nested ones included (the card's inner elements), deduplicated: a root's
++  // getAnimations() also lists the animations of ::before / ::after, which an element's leaves out.
++  const roots = [document, card, ...window.pictureRoots];
++  for (let i = 0; i < roots.length; i++)
++    for (const el of roots[i].querySelectorAll("*")) if (el.shadowRoot && !roots.includes(el.shadowRoot)) roots.push(el.shadowRoot);
++  return [...new Set(roots.flatMap((r) => r.getAnimations()))];
+ }
+ 
+ // --disable-partial-raster: the page is rasterized whole for every capture, not tile by tile, so thin rotating shapes

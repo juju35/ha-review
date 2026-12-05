@@ -1,0 +1,8 @@
+{
+ "repo": "ha-weather-card",
+ "state": "merged",
+ "pr": 88,
+ "fix1": false,
+ "fix2": true,
+ "note": "fix 1 already present (seekAnimations walks roots); fix 2 in harness.mjs launch(); bot refresh commits: 0"
+}

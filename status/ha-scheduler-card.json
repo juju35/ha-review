@@ -1,0 +1,1 @@
+{"repo": "ha-scheduler-card", "state": "merged", "pr": 42, "fix1": false, "fix2": true, "note": "fix 1 already present (PR #41); fix 2 added to harness.mjs launch (shared by test/screenshots.test.mjs)"}

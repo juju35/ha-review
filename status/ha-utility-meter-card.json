@@ -1,0 +1,1 @@
+{"repo": "ha-utility-meter-card", "state": "merged", "pr": 41, "fix1": true, "fix2": true, "note": "animations(): was document + card root only, now every shadow root", "bot_commits": false}

@@ -1,0 +1,8 @@
+{
+ "repo": "ha-wifi-card",
+ "state": "pr_open",
+ "pr": 75,
+ "fix1": true,
+ "fix2": true,
+ "note": "per-element freeze() switched to roots; launch() helper for the two launches"
+}

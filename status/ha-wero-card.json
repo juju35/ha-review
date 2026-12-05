@@ -1,0 +1,1 @@
+{"repo": "ha-wero-card", "state": "merged", "pr": 75, "fix1": true, "fix2": true, "note": "scripts/screenshots.mjs: freeze() per-element -> per-root getAnimations (Set); both chromium.launch (render + record) factored into one launch() with --disable-partial-raster; bot refresh commits: 0"}

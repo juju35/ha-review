@@ -1,0 +1,8 @@
+{
+ "repo": "ha-maintenance",
+ "state": "pr_open",
+ "pr": 29,
+ "fix1": false,
+ "fix2": true,
+ "note": "Python tooling; fix1 already in place (nhAnimations walks root getAnimations); layout_check.py untouched (not captures)"
+}

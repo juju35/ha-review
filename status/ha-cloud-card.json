@@ -1,0 +1,1 @@
+{"repo": "ha-cloud-card", "state": "merged", "pr": 21, "fix1": true, "fix2": true, "note": "harness.mjs freeze(): per-element getAnimations replaced by root-level (document + every shadow root); launch flag in harness.mjs (stills, animations, screenshots test); bot screenshot commits: 0"}

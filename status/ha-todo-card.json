@@ -1,0 +1,1 @@
+{"repo": "ha-todo-card", "state": "merged", "pr": 27, "fix1": true, "fix2": true, "note": "ANIMATIONS: was document + card root only, now every shadow root", "bot_commits": false}

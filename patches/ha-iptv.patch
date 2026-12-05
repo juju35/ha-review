@@ -1,0 +1,15 @@
+diff --git a/scripts/screenshots.py b/scripts/screenshots.py
+index 61fd899..c94194e 100644
+--- a/scripts/screenshots.py
++++ b/scripts/screenshots.py
+@@ -478,7 +478,9 @@ def main():
+     out_dir.mkdir(exist_ok=True)
+     with sync_playwright() as p:
+         path = os.environ.get("CHROMIUM_PATH")
+-        browser = p.chromium.launch(executable_path=path) if path else p.chromium.launch()
++        # --disable-partial-raster: whole tiles are repainted, so anti-aliased edges never depend on earlier frames.
++        args = ["--disable-partial-raster"]
++        browser = p.chromium.launch(executable_path=path, args=args) if path else p.chromium.launch(args=args)
+         context = browser.new_context(
+             device_scale_factor=2,
+             viewport={"width": 1000, "height": 1200},

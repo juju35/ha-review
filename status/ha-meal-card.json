@@ -1,0 +1,8 @@
+{
+ "repo": "ha-meal-card",
+ "state": "pr_open",
+ "pr": 22,
+ "fix1": true,
+ "fix2": true,
+ "note": "per-element step() in animations.mjs switched to root getAnimations(); launch() in harness.mjs (also used by tests)"
+}

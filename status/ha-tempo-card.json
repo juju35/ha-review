@@ -1,0 +1,8 @@
+{
+ "repo": "ha-tempo-card",
+ "state": "pr_open",
+ "pr": 36,
+ "fix1": true,
+ "fix2": true,
+ "note": "animations() covered card shadow root only: now document + every shadow root"
+}

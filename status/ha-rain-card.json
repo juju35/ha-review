@@ -1,0 +1,1 @@
+{"repo": "ha-rain-card", "state": "pr_open", "pr": 26, "fix1": true, "fix2": true, "note": "animations(): was document + card root only, now every shadow root"}

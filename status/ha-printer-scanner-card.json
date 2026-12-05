@@ -1,0 +1,1 @@
+{"repo": "ha-printer-scanner-card", "state": "merged", "pr": 118, "fix1": false, "fix2": true, "note": "scripts/screenshots.mjs: fix 1 already present (walks document + every shadow root); both launches (render/animate) now go through one launch() helper with the flag; bot screenshot commits: 0"}

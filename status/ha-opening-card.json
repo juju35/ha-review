@@ -1,0 +1,1 @@
+{"repo": "ha-opening-card", "state": "pr_open", "pr": 19, "fix1": true, "fix2": true, "note": "scripts/screenshots.mjs: GIF stepping walks every shadow root"}

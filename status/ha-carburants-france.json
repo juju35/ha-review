@@ -1,0 +1,1 @@
+{"repo": "ha-carburants-france", "state": "merged", "pr": 93, "fix1": false, "fix2": true, "note": "Python screenshots.py; STEP_ANIMATIONS already walks document + every shadow root (fix 1 already fine), added --disable-partial-raster; bot refresh commits: 0"}

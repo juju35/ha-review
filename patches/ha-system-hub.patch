@@ -1,0 +1,268 @@
+diff --git a/scripts/screenshot_cards.py b/scripts/screenshot_cards.py
+index fda9027..171d273 100644
+--- a/scripts/screenshot_cards.py
++++ b/scripts/screenshot_cards.py
+@@ -4,6 +4,7 @@ Used by the card screenshot scripts (scripts/screenshots_*.py, run from the repo
+ """
+ 
+ import json
++import os
+ import tempfile
+ from datetime import datetime
+ from pathlib import Path
+@@ -115,6 +116,16 @@ def save(path: Path, png: bytes) -> None:
+         print(path.relative_to(ROOT))
+ 
+ 
++def launch(playwright):
++    """The capture browser: Chromium (CHROMIUM_PATH: a browser of your own).
++
++    --disable-partial-raster: repaints redraw whole tiles, so anti-aliased edges never depend on earlier frames.
++    """
++    return playwright.chromium.launch(
++        executable_path=os.environ.get("CHROMIUM_PATH") or None, args=["--disable-partial-raster"]
++    )
++
++
+ def open_card_page(browser, name: str, theme: str, width: int, *scripts: str, now: datetime = NOW):
+     """A page in the theme with the clock frozen, logos not fetched (generic icon), and the given scripts loaded."""
+     page = browser.new_page(device_scale_factor=2, viewport={"width": 1000, "height": 1600})
+diff --git a/scripts/screenshot_node_cards.py b/scripts/screenshot_node_cards.py
+index 16e105f..591338a 100644
+--- a/scripts/screenshot_node_cards.py
++++ b/scripts/screenshot_node_cards.py
+@@ -6,11 +6,11 @@ pixels differ from the one already there (scripts/screenshots.py).
+ """
+ 
+ import json
+-import os
+ import subprocess
+ from pathlib import Path
+ 
+ from playwright.sync_api import sync_playwright
++from screenshot_cards import launch
+ 
+ from screenshots import NOW, ROOT, capture, open_page, page_html
+ 
+@@ -62,7 +62,7 @@ def render(card_file: str, shots: list[dict], mount: str, args) -> None:
+     out = ROOT / "screenshots"
+     out.mkdir(exist_ok=True)
+     with sync_playwright() as p:
+-        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
++        browser = launch(p)
+         for shot in shots:
+             page = open_page(browser, shot["file"], (1000, 2000), page_html(shot["theme"], shot["width"], padding=16))
+             page.add_script_tag(content=HA_CARD)
+diff --git a/scripts/screenshots.py b/scripts/screenshots.py
+index 7ebf461..fce8495 100644
+--- a/scripts/screenshots.py
++++ b/scripts/screenshots.py
+@@ -9,7 +9,6 @@ re-encode that looks the same leaves the repository untouched.
+ 
+ import copy
+ import json
+-import os
+ import shutil
+ import subprocess
+ import tempfile
+@@ -17,6 +16,7 @@ from datetime import datetime, timedelta
+ from pathlib import Path
+ 
+ from playwright.sync_api import sync_playwright
++from screenshot_cards import launch
+ 
+ ROOT = Path(__file__).resolve().parent.parent
+ COMPONENT = ROOT / "custom_components/system_hub"
+@@ -2501,7 +2501,7 @@ def main():
+     out.mkdir(exist_ok=True)
+     state = mock_state()
+     with sync_playwright() as p:
+-        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
++        browser = launch(p)
+         for shot in SHOTS:
+             width, height = PHONE if shot.get("phone") else (WIDTH, 900)
+             page = open_page(browser, shot["file"], (width, height), page_html(shot["theme"], width))
+diff --git a/scripts/screenshots_batteries.py b/scripts/screenshots_batteries.py
+index ce31811..2418fb7 100644
+--- a/scripts/screenshots_batteries.py
++++ b/scripts/screenshots_batteries.py
+@@ -9,7 +9,6 @@ through ffmpeg): a re-encode that looks the same leaves the repository untouched
+ """
+ 
+ import json
+-import os
+ import shutil
+ import subprocess
+ import tempfile
+@@ -19,7 +18,7 @@ from pathlib import Path
+ from playwright.sync_api import sync_playwright
+ 
+ # The stand-ins for Home Assistant's elements and the pixel compare are those of the panel screenshots.
+-from screenshot_cards import COMMON, THEMES
++from screenshot_cards import COMMON, THEMES, launch
+ 
+ from screenshots import HA_ELEMENTS as HUB_ELEMENTS
+ from screenshots import pixels
+@@ -310,7 +309,7 @@ def animate(browser, shot, config, viewport, *, fps=20, seconds=3):
+ 
+ def main():
+     with sync_playwright() as p:
+-        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
++        browser = launch(p)
+         for shot in SHOTS:
+             page, path = open_card(browser, shot, shot["config"], (1000, 1600))
+             # The card with the 16 px page padding around it, on the theme background.
+diff --git a/scripts/screenshots_git_sync.py b/scripts/screenshots_git_sync.py
+index 8fdf6c6..0d2b2f6 100644
+--- a/scripts/screenshots_git_sync.py
++++ b/scripts/screenshots_git_sync.py
+@@ -6,11 +6,10 @@ Mock data only: no real repository, file name or person. Every capture keeps a 1
+ A file is only rewritten when its decoded pixels change, so a re-encoding alone never shows up as a diff.
+ """
+ 
+-import os
+ from datetime import timedelta
+ 
+ from playwright.sync_api import sync_playwright
+-from screenshot_cards import CARDS, NOW, ROOT, ha_elements, page_html, save
++from screenshot_cards import CARDS, NOW, ROOT, ha_elements, launch, page_html, save
+ 
+ CARD_JS = (CARDS / "git-sync-card.js").read_text()
+ WIDTH = 460
+@@ -224,7 +223,7 @@ MOUNT = """([hass, dark, action, card]) => {
+ 
+ def main():
+     with sync_playwright() as p:
+-        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
++        browser = launch(p)
+         for name, theme, state, action, card in SHOTS:
+             width = MINI_WIDTH if card == "sh-git-sync-mini-card" else WIDTH
+             viewport = VIEWPORTS.get(name.removesuffix("-dark"))
+diff --git a/scripts/screenshots_marketplace.py b/scripts/screenshots_marketplace.py
+index 4664e1d..65b5b27 100644
+--- a/scripts/screenshots_marketplace.py
++++ b/scripts/screenshots_marketplace.py
+@@ -6,10 +6,9 @@ Repository pictures are not fetched (the generic icon is shown), so the captures
+ Every capture keeps a 16 px frame of the theme background around the card, and is only rewritten when its pixels change.
+ """
+ 
+-import os
+ from datetime import timedelta
+ 
+-from screenshot_cards import CARDS, NOW, ha_elements, open_card_page, shoot
++from screenshot_cards import CARDS, NOW, ha_elements, launch, open_card_page, shoot
+ 
+ CARD_JS = (CARDS / "marketplace-refresh-card.js").read_text()
+ WIDTH = 460
+@@ -132,7 +131,7 @@ def main():
+     from playwright.sync_api import sync_playwright
+ 
+     with sync_playwright() as p:
+-        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
++        browser = launch(p)
+         for shot in SHOTS:
+             page = open_card_page(browser, shot["file"], shot["theme"], WIDTH, HA_ELEMENTS, CARD_JS)
+             page.evaluate(MOUNT, [mock_hass(*shot["hass"]), shot["theme"] == "dark", shot.get("config", {})])
+diff --git a/scripts/screenshots_orphans.py b/scripts/screenshots_orphans.py
+index 0d54138..5893701 100644
+--- a/scripts/screenshots_orphans.py
++++ b/scripts/screenshots_orphans.py
+@@ -9,12 +9,11 @@ image is not a change), so an unchanged card never produces a screenshot commit.
+ """
+ 
+ import json
+-import os
+ from datetime import datetime, timedelta
+ from pathlib import Path
+ 
+ from playwright.sync_api import sync_playwright
+-from screenshot_cards import open_card_page, shoot
++from screenshot_cards import launch, open_card_page, shoot
+ 
+ import screenshots as panel_screenshots
+ 
+@@ -177,7 +176,7 @@ MOUNT = """([hass, dark, card, opts]) => {
+ 
+ def main():
+     with sync_playwright() as p:
+-        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
++        browser = launch(p)
+         for shot in SHOTS:
+             width = shot.get("width", WIDTH)
+             page = open_card_page(browser, shot["file"], shot["theme"], width, HA_ELEMENTS, CARD_JS, now=NOW)
+diff --git a/scripts/screenshots_security.py b/scripts/screenshots_security.py
+index 79688da..e2fd6bc 100644
+--- a/scripts/screenshots_security.py
++++ b/scripts/screenshots_security.py
+@@ -9,12 +9,11 @@ differ from the file already there, so an unchanged card never produces a screen
+ 
+ import copy
+ import json
+-import os
+ from datetime import datetime
+ from pathlib import Path
+ 
+ from playwright.sync_api import sync_playwright
+-from screenshot_cards import open_card_page, shoot
++from screenshot_cards import launch, open_card_page, shoot
+ 
+ from screenshots import HA_ELEMENTS as HUB_ELEMENTS
+ from screenshots import NOW as PANEL_NOW
+@@ -104,7 +103,7 @@ def capture(browser, shot):
+ 
+ if __name__ == "__main__":
+     with sync_playwright() as playwright:
+-        chromium = playwright.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
++        chromium = launch(playwright)
+         for each in SHOTS:
+             capture(chromium, each)
+         chromium.close()
+diff --git a/scripts/screenshots_sidebar.py b/scripts/screenshots_sidebar.py
+index dd8915f..966df78 100644
+--- a/scripts/screenshots_sidebar.py
++++ b/scripts/screenshots_sidebar.py
+@@ -14,7 +14,7 @@ import re
+ from pathlib import Path
+ 
+ from playwright.sync_api import sync_playwright
+-from screenshot_cards import open_card_page, shoot
++from screenshot_cards import launch, open_card_page, shoot
+ 
+ ROOT = Path(__file__).resolve().parent.parent
+ ICONS = (ROOT / "custom_components/system_hub/frontend/system-hub-icons.js").read_text()
+@@ -44,7 +44,7 @@ SHOTS = [("sidebar-badge", "light"), ("sidebar-badge-dark", "dark")]
+ 
+ def main() -> None:
+     with sync_playwright() as p:
+-        browser = p.chromium.launch()
++        browser = launch(p)
+         for name, theme in SHOTS:
+             page = open_card_page(browser, name, theme, WIDTH)
+             page.evaluate("html => { document.getElementById('root').innerHTML = html; }", ROW)
+diff --git a/scripts/screenshots_watchdog.py b/scripts/screenshots_watchdog.py
+index 79ef627..a8c0e73 100644
+--- a/scripts/screenshots_watchdog.py
++++ b/scripts/screenshots_watchdog.py
+@@ -8,12 +8,11 @@ pixels differ from the file already there, so an unchanged card never produces a
+ """
+ 
+ import json
+-import os
+ from datetime import timedelta
+ from pathlib import Path
+ 
+ from playwright.sync_api import sync_playwright
+-from screenshot_cards import NOW, open_card_page, shoot
++from screenshot_cards import NOW, launch, open_card_page, shoot
+ 
+ from screenshots import HA_ELEMENTS as HUB_ELEMENTS
+ 
+@@ -139,7 +138,7 @@ MOUNT = """([hass, dark, card, zoom]) => {
+ 
+ def main():
+     with sync_playwright() as p:
+-        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
++        browser = launch(p)
+         for shot in SHOTS:
+             page = open_card_page(browser, shot["file"], shot["theme"], shot["width"], HA_ELEMENTS, CARD_JS)
+             page.evaluate(MOUNT, [mock_hass(*shot["hass"]), shot["theme"] == "dark", shot["card"], shot["zoom"]])
