@@ -1,0 +1,113 @@
+diff --git a/CLAUDE.md b/CLAUDE.md
+index faaceb3..066d356 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -85,7 +85,7 @@ This builds on other Home Assistant integrations, so keep the `## Supported inte
+ ## Screenshots — do not edit or commit them by hand
+ The Screenshots workflow regenerates them on the PR branch and commits them as the
+ `juju35-screenshots[bot]` GitHub App, so the PR checks re-run on that commit by themselves.
+-Comparison is by decoded pixels, tolerating rasterizer noise (shades ≤ 16 per channel, ≤ 0.001 % of the pixels otherwise). They are English, with light/dark twins, neutral/mock data, and never
++Comparison is exact: any decoded pixel that differs, even by one level, is a change. They are English, with light/dark twins, neutral/mock data, and never
+ real family names. **One GIF per distinct animation/state/variant** (not one per repo).
+ No capture that serves no purpose: every file in `screenshots/` is shown in the README, and the README shows only captures the scripts render — `scripts/check_screenshots.py` (pre-commit hook `screenshots-used`, run in CI) fails otherwise. A capture no longer shown is removed from the screenshot list and deleted; a new one is added to the README with its twin. Tests on `screenshots/` flag only orphan files, never a capture just listed and not rendered yet (the workflow commits it after the first push).
+ 
+diff --git a/scripts/screenshot-write.mjs b/scripts/screenshot-write.mjs
+index bad655b..744f0b9 100644
+--- a/scripts/screenshot-write.mjs
++++ b/scripts/screenshot-write.mjs
+@@ -1,5 +1,6 @@
+ // Writes a capture only when its pixels differ from the file already there: re-encoding the same picture (another
+-// zlib, another Chromium build) or rasterizer noise must not show up as a changed screenshot in a pull request.
++// zlib, another Chromium build) must not show up as a changed screenshot in a pull request, but any pixel that moves,
++// even by one level, does.
+ import { execFileSync } from "node:child_process";
+ import { tmpdir } from "node:os";
+ import { dirname, join } from "node:path";
+@@ -32,29 +33,11 @@ export const ffmpegPixels = (buf) =>
+     }),
+   );
+ 
+-// Chromium's rasterizer is not bit-exact from one run to the next, and a GIF's palette and dithering amplify that:
+-// a few hundred pixels come out a shade off. A pixel only counts as changed when a channel moves by more than
+-// `SHADE`, and up to a `NOISE` share of changed pixels a capture is still the same picture; a real change (a glyph,
+-// a colour, a moved element) touches far more.
+-export const SHADE = 16;
+-export const NOISE = 1e-5;
+-
+-/** True when two RGBA buffers of the same length differ, beyond `SHADE`, in at most `NOISE` of their pixels. */
+-export const samePixels = (a, b) => {
+-  if (a.length !== b.length) return false;
+-  if (a.equals(b)) return true;
+-  const allowed = Math.floor((a.length / 4) * NOISE);
+-  let diff = 0;
+-  for (let i = 0; i < a.length; i += 4) {
+-    let moved = false;
+-    for (let k = i; k < i + 4; k++) if (Math.abs(a[k] - b[k]) > SHADE) moved = true;
+-    if (moved && ++diff > allowed) return false;
+-  }
+-  return true;
+-};
++/** True when two decoded RGBA buffers are identical: one pixel off by a single level is a change. */
++export const samePixels = (a, b) => a.equals(b);
+ 
+ /**
+- * Saves `data` at `path` unless the file there has the same size and the same decoded pixels (up to `NOISE`).
++ * Saves `data` at `path` unless the file there has the same size and exactly the same decoded pixels.
+  * Returns true when the file was written. `pixels` decodes an image buffer (ffmpeg by default).
+  */
+ export const writeIfChanged = (path, data, pixels = ffmpegPixels) => {
+diff --git a/test/screenshot-write.test.mjs b/test/screenshot-write.test.mjs
+index edc4347..3784d55 100644
+--- a/test/screenshot-write.test.mjs
++++ b/test/screenshot-write.test.mjs
+@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node
+ import { tmpdir } from "node:os";
+ import { join } from "node:path";
+ import { test } from "node:test";
+-import { imageSize, NOISE, SHADE, samePixels, writeIfChanged } from "../scripts/screenshot-write.mjs";
++import { imageSize, samePixels, writeIfChanged } from "../scripts/screenshot-write.mjs";
+ 
+ /** A fake PNG: a real signature and IHDR size, then a "compressed" body that the stub decoder maps to its pixels. */
+ const png = (w, h, body) => {
+@@ -47,21 +47,27 @@ test("a capture with other pixels, another size or no previous file is written",
+   });
+ });
+ 
+-test("rasterizer noise is the same picture, a real change is not", () => {
+-  const n = Math.ceil(2 / NOISE); // pixels: two of them may change
+-  const a = Buffer.alloc(n * 4, 0x80);
++test("pixels compare exactly: identical is the same picture, one level off is not", () => {
++  const a = Buffer.alloc(64 * 4, 0x80);
++  assert.equal(samePixels(a, Buffer.from(a)), true, "identical pixels");
+   const b = Buffer.from(a);
+-  for (let i = 0; i < b.length; i += 12) b[i] = 0x80 + SHADE; // a shade off everywhere
+-  b[1] = 0x00;
+-  b[4 * 7 + 2] = 0xff;
+-  assert.equal(samePixels(a, b), true, "shades and two changed pixels");
+-  b[4 * 99 + 1] = 0x00;
+-  assert.equal(samePixels(a, b), false, "three changed pixels");
+-  assert.equal(samePixels(a, Buffer.alloc(n * 4 + 4, 0x80)), false, "another length");
+-  const tiny = Buffer.alloc(16 * 4, 0x80);
+-  const other = Buffer.from(tiny);
+-  other[3] = 0;
+-  assert.equal(samePixels(tiny, other), false, "a small image allows no changed pixel");
++  b[4 * 9 + 1] = 0x81;
++  assert.equal(samePixels(a, b), false, "one pixel one level off");
++  assert.equal(samePixels(a, Buffer.alloc(65 * 4, 0x80)), false, "another length");
++});
++
++test("a capture one level off on one pixel is written", () => {
++  withDir((dir) => {
++    const file = join(dir, "card.png");
++    writeFileSync(file, png(10, 5, "a1"));
++    const decode = (buf) => {
++      const px = Buffer.alloc(10 * 5 * 4, 0x80);
++      if (buf.toString("latin1", 24) === "a2") px[17] = 0x81;
++      return px;
++    };
++    assert.equal(writeIfChanged(file, png(10, 5, "a2"), decode), true);
++    assert.equal(readFileSync(file).toString("latin1", 24), "a2");
++  });
+ });
+ 
+ test("image sizes are read from PNG and GIF headers", () => {

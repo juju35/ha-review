@@ -1,0 +1,16 @@
+{
+  "repo": "juju35/ha-vehicle-consumption",
+  "branch": "test/header-driving-halo",
+  "pr": 72,
+  "pr_url": "https://github.com/juju35/ha-vehicle-consumption/pull/72",
+  "my_commit": "d477c8f",
+  "merged": true,
+  "merged_by_this_agent": false,
+  "merge_commit": "97933a9",
+  "merge_title": "fix: drop the frozen pulse halo from the header gifs (1.10.6) (#72)",
+  "unexpected": "Another session (Claude-Session 01F4sAn3Xm3xSD89sEH8rdCR) pushed cb6667f 'fix: bump to 1.10.6' onto the branch and squash-merged at 21:44Z; release v1.10.6 published.",
+  "local_stability": "two local renders (google-chrome + ffmpeg) byte-identical",
+  "ci_stability": "NOT stable: Screenshots run 47572315695 on cb6667f re-rendered chart-dark.gif and driving-dark.gif (bot commit 07011f3), whole-palette diffs; all other 26 captures unchanged. Rerun on 07011f3 failed: branch deleted after merge.",
+  "checks_on_merged_head": "13 success, 1 skipped",
+  "patch": "/home/claude/ha-review/patches/ha-vehicle-consumption-halo.patch"
+}
